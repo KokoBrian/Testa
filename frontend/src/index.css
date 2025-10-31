@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+}
+
+
+/* Print styles */
+@media print {
+  body, html {
+    background: white !important;
+    color: black !important;
+    -webkit-print-color-adjust: exact;
+    -moz-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Page break after questions */
+  .page-break {
+    page-break-after: always;
+    break-after: page;
+  }
+
+  /* Hide action buttons on print */
+  .print\:hidden {
+    display: none !important;
+  }
+
+  /* Remove shadows and borders for print */
+  .print\:shadow-none {
+    box-shadow: none !important;
+  }
+
+  .print\:border-0 {
+    border: none !important;
+  }
+
+  /* Use serif font for print */
+  .font-serif {
+    font-family: Georgia, serif !important;
+  }
+
+  /* Candidate info underline for print */
+  .border-b {
+    border-bottom: 1px solid black !important;
+  }
+
+  /* Fix margins/padding for print */
+  .print\:bg-white {
+    background: white !important;
+  }
+
+  .print\:p-0 {
+    padding: 0 !important;
+  }
+
+  /* Adjust page margins for print */
+  @page {
+    margin: 1in;
+  }
+}
